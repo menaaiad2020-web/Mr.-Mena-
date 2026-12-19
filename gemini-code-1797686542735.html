@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mena Ayad — Private Primary School Teacher offering personalized 1-on-1 and small-group tutoring across all primary subjects.">
+  <title>Mena Ayad — Private Primary School Teacher</title>
+  <style>
+    :root {
+      --bg: #0d0e12;
+      --surface: #15161c;
+      --surface-hover: #1a1b24;
+      --border: #292a33;
+      --text: #f4f3f8;
+      --muted: #a5a5b0;
+      --accent: #a78bfa;
+      --accent-soft: #24202f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Sticky glass navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 14, 18, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span, .accent { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 24px; font-size: 13px; color: var(--muted); }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .container { max-width: 1100px; margin: auto; padding: 0 7%; }
+
+    /* Hero */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 80px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      max-width: 850px;
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: var(--muted);
+      margin-top: 24px;
+      font-size: 17px;
+    }
+
+    /* Buttons */
+    .buttons { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 22px;
+      border: 1px solid #393943;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      font-family: inherit;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: #c4b5fd;
+      border-color: #c4b5fd;
+    }
+
+    /* Sections */
+    section { padding: 85px 0; border-top: 1px solid #22232b; }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    h2 { font-size: clamp(28px, 4vw, 36px); margin: 10px 0 18px; letter-spacing: -0.02em; }
+    .about-text { max-width: 700px; color: var(--muted); font-size: 16px; }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, 0.5);
+      background: var(--surface-hover);
+    }
+
+    .card h3 { margin: 10px 0 8px; font-size: 19px; }
+    .card p { color: #9999a5; font-size: 14px; }
+
+    .card-tags {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-tags span {
+      font-size: 11px;
+      color: #c4b5fd;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* Subject Tags */
+    .tags {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: var(--accent-soft);
+      color: #c4b5fd;
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(145deg, #17151f, #121218);
+      border: 1px solid #403451;
+      border-radius: 14px;
+      padding: 40px;
+      margin-top: 25px;
+    }
+
+    .contact-box h3 { font-size: 22px; margin-bottom: 10px; }
+
+    footer {
+      padding: 36px 7%;
+      text-align: center;
+      color: #777782;
+      font-size: 12px;
+      border-top: 1px solid #22232b;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { gap: 14px; font-size: 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 28px 22px; }
+      .hero { min-height: 68vh; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <nav>
+    <a class="logo" href="#">mena<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</div>
+
+<main>
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Private Primary Teacher — Mena Ayad</div>
+      <h1>Personalized attention.<br>All primary subjects.<br><span class="accent">Real student progress.</span></h1>
+      <p>
+        I'm Mena Ayad, a private primary school teacher offering tailored
+        1-on-1 and small-group lessons across all core primary subjects.
+        I help young learners catch up, stay ahead, and build lasting
+        confidence at their own pace.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#contact">Book a session ↗</a>
+        <a class="btn" href="#sessions">How sessions work</a>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="section-label">01 / Teaching Approach</div>
+      <h2>One student, one tailored plan.</h2>
+      <p class="about-text">
+        Every child learns differently. In a private setting, I can slow down
+        on tricky topics, reinforce strong foundations, and use patient,
+        step-by-step explanations without the pressure of a crowded classroom.
+        My goal is to make homework less stressful and help every student feel
+        capable across all their subjects.
+      </p>
+    </section>
+
+    <section id="subjects">
+      <div class="section-label">02 / Subjects Covered</div>
+      <h2>All primary school subjects.</h2>
+      <p class="about-text">
+        Full support across the primary curriculum—from daily homework help
+        and reading practice to exam preparation.
+      </p>
+      <div class="tags">
+        <span class="tag">Reading & Literacy</span>
+        <span class="tag">Writing & Grammar</span>
+        <span class="tag">Mathematics</span>
+        <span class="tag">Science</span>
+        <span class="tag">Social Studies</span>
+        <span class="tag">English Language</span>
+        <span class="tag">Homework Support</span>
+        <span class="tag">Exam Preparation</span>
+      </div>
+    </section>
+
+    <section id="sessions">
+      <div class="section-label">03 / Tutoring Options</div>
+      <h2>How I help your child succeed.</h2>
+      <p class="about-text">
+        Flexible private lessons built around your child's school schedule,
+        learning style, and goals.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div class="section-label">Option 01</div>
+          <h3>1-on-1 Private Lessons</h3>
+          <p>Focused individual sessions tailored completely to your child's pace, targeting weak areas while building confidence in every subject.</p>
+          <div class="card-tags">
+            <span>Personalized</span>
+            <span>All Subjects</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="section-label">Option 02</div>
+          <h3>Small-Group Tutoring</h3>
+          <p>Interactive sessions for a small group of classmates or siblings covering the same grade level with guided practice and activities.</p>
+          <div class="card-tags">
+            <span>Collaborative</span>
+            <span>Grade-Matched</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="section-label">Option 03</div>
+          <h3>Homework & Study Habits</h3>
+          <p>Daily assignment support that teaches young learners how to organize their work, focus, and study independently.</p>
+          <div class="card-tags">
+            <span>Daily Support</span>
+            <span>Study Skills</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="section-label">Option 04</div>
+          <h3>Regular Parent Updates</h3>
+          <p>Clear, honest feedback after sessions so you always know what your child mastered and where we are focusing next.</p>
+          <div class="card-tags">
+            <span>Progress Tracking</span>
+            <span>Communication</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-label">04 / Contact</div>
+      <h2>Book a lesson or ask a question.</h2>
+      <div class="contact-box">
+        <h3>Looking for a private primary teacher?</h3>
+        <p class="about-text">
+          Message me on WhatsApp, send an email, or connect on LinkedIn to
+          discuss your child's grade level, subjects needed, and preferred
+          schedule.
+        </p>
+        <div class="buttons">
+          <a class="btn primary"
+             href="https://wa.me/201288771552?text=Hello%20Mena%2C%20I%27m%20interested%20in%20private%20primary%20tutoring."
+             target="_blank"
+             rel="noopener noreferrer">
+            WhatsApp ↗
+          </a>
+          <a class="btn" href="mailto:mena.aiad2020@gmail.com">
+            Email me ↗
+          </a>
+          <button class="btn" type="button" id="copy-email" data-email="mena.aiad2020@gmail.com">
+            Copy email
+          </button>
+          <a class="btn"
+             href="https://linkedin.com/in/mena-aiad-234b50207"
+             target="_blank"
+             rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  © 2026 Mena Ayad. All rights reserved.
+</footer>
+
+<script>
+  const copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => (copyBtn.textContent = 'Copy email'), 2000);
+    } catch {
+      copyBtn.textContent = email;
+    }
+  });
+</script>
+
+</body>
+</html>
